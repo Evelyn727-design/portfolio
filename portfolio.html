@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王怡佳 Evelyn | 个人作品集 Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --primary-color: #7fa99b;
+            --primary-light: #eef5f2;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --accent-color: #e8a7a1;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(165, 185, 177, 0.15);
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans CJK SC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        /* Intro Entrance Animation */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-light);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeOut 1.2s forwards 1.8s ease-in-out;
+        }
+
+        .intro-card {
+            background: var(--card-bg);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transform: scale(0.8) rotateY(-10deg);
+            opacity: 0;
+            animation: flipIn 1s forwards 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(25deg);
+            animation: lightSweep 1.5s infinite ease-in-out;
+        }
+
+        @keyframes flipIn {
+            0% { transform: scale(0.7) rotateY(-30deg); opacity: 0; }
+            100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+        }
+
+        @keyframes lightSweep {
+            0% { left: -60%; }
+            100% { left: 140%; }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; pointer-events: all; }
+            100% { opacity: 0; pointer-events: none; visibility: hidden; }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(127, 169, 155, 0.1);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Section Layout */
+        section {
+            padding: 100px 10% 80px 10%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--bg-color) 60%, var(--primary-light) 100%);
+            text-align: center;
+            align-items: center;
+        }
+
+        .hero-avatar {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #cbe3db, var(--primary-color));
+            border-radius: 50%;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            border: 4px solid white;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .tag-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .hero-tag {
+            background: rgba(127, 169, 155, 0.12);
+            color: var(--primary-color);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .cta-btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(127, 169, 155, 0.3);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(127, 169, 155, 0.5);
+            background-color: #6b9688;
+        }
+
+        /* About Me */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            nav .nav-links { display: none; }
+            .hero-title { font-size: 2.4rem; }
+        }
+
+        .about-profile {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(127, 169, 155, 0.1);
+        }
+
+        .profile-item {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        .profile-item strong {
+            color: var(--primary-color);
+            display: inline-block;
+            width: 90px;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .core-concepts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .concept-card {
+            background: var(--primary-light);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .concept-card h4 {
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+        .concept-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: var(--primary-light);
+            top: 0;
+            bottom: 0;
+            left: 30px;
+        }
+
+        .timeline-item {
+            padding: 10px 30px 40px 70px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 23px;
+            top: 15px;
+            background-color: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(127, 169, 155, 0.08);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content h4 {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .timeline-content ul {
+            list-style-type: none;
+        }
+
+        .timeline-content li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+            color: #4a5568;
+        }
+
+        .timeline-content li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 0.8rem;
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(127, 169, 155, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(165, 185, 177, 0.25);
+        }
+
+        .project-img {
+            height: 180px;
+            background: linear-gradient(135deg, #eef5f2, #cbe3db);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .project-img::after {
+            content: '查看详情 ➔';
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.9);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-weight: 500;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-img::after {
+            opacity: 1;
+        }
+
+        .project-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .project-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .project-tags span {
+            background: var(--primary-light);
+            color: var(--primary-color);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .skills-box {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .skills-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tags span {
+            background: #f7fafc;
+            border: 1px solid #edf2f7;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .skill-tags span:hover {
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* Contact */
+        .contact-card {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .contact-item a, .contact-item span {
+            font-size: 1rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Modal Sub-pages */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            border-radius: 24px;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            padding: 40px;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+            transform: rotate(90deg);
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .modal-body h4 {
+            margin: 20px 0 8px 0;
+            color: var(--text-main);
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .modal-body p, .modal-body li {
+            font-size: 0.92rem;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+        
+        .modal-body ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(127, 169, 155, 0.1);
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Opening Screen -->
+    <div class="intro-overlay">
+        <div class="intro-card">
+            <h2 style="color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">Evelyn Wang</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; letter-spacing: 2px;">创意运营 × Vibe Coding 作品集</p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">EVELYN.DESIGN</div>
+        <ul class="nav-links">
+            <li><a href="#hero">首页</a></li>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#experience">实习经历</a></li>
+            <li><a href="#projects">项目经验</a></li>
+            <li><a href="#skills">核心技能</a></li>
+            <li><a href="#contact">联系我</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="visible">
+        <div class="hero-avatar">YJ</div>
+        <h1 class="hero-title">王怡佳 Evelyn</h1>
+        <p class="hero-subtitle">全能型内容运营专家 &amp; AI 协同创作者 (Vibe Coder)</p>
+        <div class="tag-container">
+            <span class="hero-tag">27届公关本科</span>
+            <span class="hero-tag">上海(立刻到岗)</span>
+            <span class="hero-tag">新媒体矩阵运营</span>
+            <span class="hero-tag">AI 全栈协作开发</span>
+            <span class="hero-tag">绩点前5%</span>
+        </div>
+        <a href="#projects" class="cta-btn">浏览我的作品</a>
+    </section>
+
+    <!-- About Me -->
+    <section id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-grid">
+            <div class="about-profile">
+                <div class="profile-item"><strong>求职意向</strong>内容运营 / 商业执行 / 产品企划</div>
+                <div class="profile-item"><strong>可到岗</strong>每周5天，持续6个月以上</div>
+                <div class="profile-item"><strong>教育背景</strong>上海第二工业大学 - 公共关系学</div>
+                <div class="profile-item"><strong>学术荣誉</strong>专业排名 1% ~ 5%</div>
+                <div class="profile-item"><strong>语言/资格</strong>雅思6.5 | 计算机一级 | 普通话二甲</div>
+            </div>
+            <div class="about-text">
+                <h3>多元视角的数字原生代</h3>
+                <p>我具备公共关系学的系统思维，擅长将品牌叙事转化为高流量的视觉语言。通过深厚的内容运营底蕴（精通小红书、抖音、海外主流社媒生态），结合前沿的 <strong>AI 协同 (Vibe Coding)</strong> 能力，我能够敏锐洞察热点，并且可以独立使用大模型完成全栈产品构思与快速敏捷开发。</p>
+                
+                <div class="core-concepts">
+                    <div class="concept-card">
+                        <h4>内容与热点敏锐度</h4>
+                        <p>曾主导多平台内容矩阵，具备从零打造万级播放量爆款视频的实战经验。</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Vibe Coding 生产力</h4>
+                        <p>打破传统研发边界，完美利用大模型与Prompt设计进行UI与前端独立开发。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience">
+        <h2 class="section-title">实习经历</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2025.06 - 2025.09</div>
+                    <h3>上海第一财经传媒有限公司</h3>
+                    <h4>商业化项目组 — AE广告客户执行</h4>
+                    <ul>
+                        <li><strong>跨国品牌营销交付：</strong>深度参与 Sisley、YSL、帮宝适在京东/天猫的新品上市及商业化营销 Campaign，负责核心社交媒体投放与排期执行，保障 5+ 大型项目完美按时上线。</li>
+                        <li><strong>多方协同全链路统筹：</strong>高效统筹素材流转、审核反馈与发布时间线，协调品牌媒介方、核心设计团队及外部大型代理 Agency，大幅提升项目交付效率与跨团队合作满意度。</li>
+                        <li><strong>KOL精准策略构建：</strong>基于深刻的品牌定位与精准用户画像分析，参与红人筛选与资源库搭建，覆盖头部、腰部及细分垂类 KOL；负责 Brief 深度沟通、内容把控及方向优化，确保品牌传播调性高度统一。</li>
+                        <li><strong>商业方案共创：</strong>深度参与核心产品传播方案的撰写与脑暴，协助项目团队将品牌价值转化为具象的数据策略，有效提升团队提案过审率。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2 class="section-title">项目经验</h2>
+        <div class="project-grid">
+            <!-- Project 1 -->
+            <div class="project-card" onclick="openModal('project-wise')">
+                <div class="project-img">🌍</div>
+                <div class="project-body">
+                    <h3>WanderWise | AI协作开发旅行灵感平台</h3>
+                    <p>基于前沿的 Vibe Coding 模式，独立完成了从产品概念、UI视觉到响应式前端开发与上线的全流程闭环。</p>
+                    <div class="project-tags">
+                        <span>Vibe Coding</span>
+                        <span>Gemini / Claude</span>
+                        <span>Glassmorphism</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card" onclick="openModal('project-tiktok')">
+                <div class="project-img">📸</div>
+                <div class="project-body">
+                    <h3>个人抖音运营实践 | 旅行消费账号</h3>
+                    <p>面向特定年轻受众的自媒体探索，跑通从选题规划、内容脚本、拍摄剪辑到平台算法优化的全链路。</p>
+                    <div class="project-tags">
+                        <span>爆款打造</span>
+                        <span>短视频剪辑</span>
+                        <span>数据分析</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card" onclick="openModal('project-club')">
+                <div class="project-img">📝</div>
+                <div class="project-body">
+                    <h3>大学公关部新媒体运营</h3>
+                    <p>负责校园社团官方公众平台的选题策划与精致排版，用新潮的公关语言沉淀校园私域流量。</p>
+                    <div class="project-tags">
+                        <span>文案策划</span>
+                        <span>秀米排版</span>
+                        <span>私域增长</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Skills -->
+    <section id="skills">
+        <h2 class="section-title">核心技能树</h2>
+        <div class="skills-container">
+            <div class="skills-box">
+                <h3>内容运营生态</h3>
+                <div class="skill-tags">
+                    <span>小红书运营</span>
+                    <span>抖音算法</span>
+                    <span>Instagram</span>
+                    <span>YouTube</span>
+                    <span>达人商务合作</span>
+                    <span>热点追踪</span>
+                </div>
+            </div>
+            <div class="skills-box">
+                <h3>AI 协同与开发</h3>
+                <div class="skill-tags">
+                    <span>Vibe Coding</span>
+                    <span>ChatGPT / Claude</span>
+                    <span>Gemini 优化</span>
+                    <span>Prompt工程</span>
+                    <span>HTML / CSS</span>
+                    <span>JavaScript 交互</span>
+                </div>
+            </div>
+            <div class="skills-box">
+                <h3>数据与办公</h3>
+                <div class="skill-tags">
+                    <span>Excel 函数</span>
+                    <span>VLOOKUP</span>
+                    <span>数据透视表</span>
+                    <span>SQL 基础查询</span>
+                    <span>商业化报表</span>
+                </div>
+            </div>
+            <div class="skills-box">
+                <h3>视觉与设计工具</h3>
+                <div class="skill-tags">
+                    <span>Canva 视觉设计</span>
+                    <span>Photoshop</span>
+                    <span>剪映剪辑</span>
+                    <span>秀米精细化排版</span>
+                    <span>UI 视差设计</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Me -->
+    <section id="contact">
+        <h2 class="section-title">与我联系</h2>
+        <div class="contact-card">
+            <p style="color: var(--text-muted); margin-bottom: 25px;">目前正积极寻找 2027 届高确定性全职实习机会，期待能与贵公司团队碰撞出精彩火花！</p>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <span>183-2135-6137</span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <a href="mailto:18321356137@qq.com">18321356137@qq.com</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <span>中国 · 上海 Base</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footers -->
+    <footer>
+        <p>© 2026 王怡佳 Evelyn. Powered by Vibe Coding Ideas.</p>
+    </footer>
+
+    <!-- Project Modals (Sub Pages) -->
+    <div class="modal" id="modal-container" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="document.getElementById('modal-container').classList.remove('active')">×</span>
+            <div id="modal-data">
+                <!-- Data dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Scroll Animation Observer
+        const sections = document.querySelectorAll('section');
+        const observerOptions = {
+            root: null,
+            threshold: 0.15
+        };
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        // Project Modals Content Map
+        const projectData = {
+            'project-wise': {
+                title: 'WanderWise ｜ AI 协作开发旅行灵感平台',
+                meta: '独立开发项目 • 已部署于 GitHub Pages',
+                body: `
+                    <h4>项目背景与立意</h4>
+                    <p>传统旅行规划应用往往链路冗长。本项目旨在打造一个极简、直观、即时获取全球城市灵感的交互式平台，帮助年轻消费者快速打破“选择困难症”。</p>
+                    <h4>我的核心角色</h4>
+                    <p>作为独立开发者，全面负责<strong>产品构思、全链路UI设计、前端代码开发与云端上线部署</strong>。</p>
+                    <h4>核心技术架构与AI协同</h4>
+                    <ul>
+                        <li><strong>AI全协同（Vibe Coding）：</strong> 使用 Google Gemini 进行前期的完整产品功能规划及UI体验设计优化；协同 Anthropic Claude 3.5 Sonnet 辅助复杂 JavaScript 逻辑开发以及跨浏览器兼容性代码调试。</li>
+                        <li><strong>前沿视觉设计：</strong> 独立搭建精美的 <strong>Glassmorphism（毛玻璃微动效）</strong> 视觉UI体系，风格高级清爽，完美适配高阶公关设计调性。</li>
+                        <li><strong>数据与算法实现：</strong> 成功搭建了覆盖全球 60+ 顶级旅行目的地的高清结构化信息展出模块，利用动态随机加权推荐交互算法赋予平台独特的用户交互心智。</li>
+                        <li><strong>多端完美响应：</strong> 纯手写原生 HTML/CSS/JavaScript 构建，全面兼容PC、iPad及智能手机移动端自适应浏览。</li>
+                    </ul>
+                    <h4>量化成果</h4>
+                    <p>打破产品与开发的次元壁，项目从零构思到完整部署上线仅历时数天，零Bug通过测试，验证了AI高效敏捷赋能新媒体及UI设计师的全新生产力模式。</p>
+                `
+            },
+            'project-tiktok': {
+                title: '个人抖音运营实践 | 旅行消费内容账号',
+                meta: '自媒体创业探索 • 2026至今',
+                body: `
+                    <h4>项目背景</h4>
+                    <p>探索碎片化时代下，高质感旅行及消费内容在短视频生态中的流量传播密码与品牌曝光潜能。</p>
+                    <h4>运营数据与交付亮点</h4>
+                    <ul>
+                        <li><strong>全链路独立闭环：</strong> 100% 独立操盘选题策划、实地拍摄、镜头调度、脚本精修、影视化剪辑（剪映/PR）及后期多平台分发。</li>
+                        <li><strong>热点追踪与破圈：</strong> 敏锐捕捉文旅板块时效性热点，结合核心目标受众的痛点需求（高性价比轻旅行/周末经济）持续优化封面视觉与前3秒黄金留存率，<strong>单条短视频自然流播放量成功突破 20,000+</strong>。</li>
+                        <li><strong>品牌敏锐度培养：</strong> 通过数据后台持续洞察粉丝画像、完播率以及互动留存曲线，积累了极为扎实的用户心理与广告商业转化网感。</li>
+                    </ul>
+                `
+            },
+            'project-club': {
+                title: '大学公关部新媒体运营实践',
+                meta: '校园官方矩阵运营 • 2023.03 - 2024.06',
+                body: `
+                    <h4>核心职责与产出</h4>
+                    <p>负责社团官方公众号的主流价值与潮流生活选题策划、高质量图文推文撰写以及精细化排版呈现。</p>
+                    <h4>主要交付成果</h4>
+                    <ul>
+                        <li>在任期间累计策划并输出 <strong>10+ 篇深度原创爆款推文</strong>，涵盖校园热点、采访纪实及品牌赞助专栏。</li>
+                        <li>熟练运用<strong>秀米、Canva</strong>等专业级排版工具进行视觉视觉重塑，单篇推文最高阅读量突破 <strong>1,000+</strong>，大幅刷新当时该社团的私域阅读中位数水平。</li>
+                        <li>通过优秀的公关文案笔触，不仅提升了校园活动的赞助商业过审率，也极大地加深了校园私域活跃粘性。</li>
+                    </ul>
+                `
+            }
+        };
+
+        function openModal(key) {
+            const data = projectData[key];
+            if (!data) return;
+
+            const html = `
+                <div class="modal-header">
+                    <h2>${data.title}</h2>
+                    <div class="modal-meta">${data.meta}</div>
+                </div>
+                <div class="modal-body">
+                    ${data.body}
+                </div>
+            `;
+
+            document.getElementById('modal-data').innerHTML = html;
+            document.getElementById('modal-container').classList.add('active');
+        }
+
+        function closeModal(e) {
+            if(e.target.id === 'modal-container') {
+                document.getElementById('modal-container').classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
